@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Hours Calculator</title>
+
+```
+<!-- PWA Meta Tags -->
+<meta name="theme-color" content="#667eea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Work Hours">
+<meta name="description" content="Track your work hours and calculate when you can finish your workday">
+
+<!-- PWA Icons -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM4NC45NTQzIDQ4IDc2IDU2Ljk1NDMgNzYgNjhWMTI0Qzc2IDEzNS4wNDYgODQuOTU0MyAxNDQgOTYgMTQ0UzExNiAxMzUuMDQ2IDExNiAxMjRWNjhDMTE2IDU2Ljk1NDMgMTA3LjA0NiA0OCA5NiA0OFoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjQiIGZpbGw9IndoaXRlIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzY2N0VFQSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3NjRCQTIiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K">
+
+<!-- Manifest for PWA -->
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiV29yayBIb3VycyBDYWxjdWxhdG9yIiwic2hvcnRfbmFtZSI6IldvcmsgSG91cnMiLCJzdGFydF91cmwiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiM2NjdlZWEiLCJ0aGVtZV9jb2xvciI6IiM2NjdlZWEiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlpSUhacFpYZENiM2c5SWpBZ01DQXhPVElnTVRreUlpQm1hV3hzUFNKdWIyNWxJaUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lQZ284Y21WamRDQjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJaWNuZzlJakUwSWlCbWFXeHNQU0oxY213b0kyZHlZV1JwWlc1ME1GOXNhVzVsWVhKZk1WOHhLU0l2UGdvOGNHRjBhQ0JrUFNKTk9UWWdORGhETWpVdU9UVTBNeUEwT0NBM05pQTFOaTQ1TlRReklEUTRJRGMyU0RRNE56SkROelF1T1RVME15QTBPQ0E0TkM0NU5UUXpJRFE0SURrMklEUTRVekkxTGpBME5qTXhNVGNnTWprdU1EVTBNeUF4TXpVdU1EWTJJRGN6SVRJMU1pQTRObUV4T0M0d05EZGxOQ0EwT0M0d05EZE1PVFlnTkRoYUlpQm1hV3hzUFNKM2FHbDBaU0l2UGdvOFkyZHlZMnhsSUdONFBTSXlOalVpSUdONVBTSXlOVFVpSUhJOUlqUWlJR1pwYkd3OUluZG9hWFJsUWk5K1BnbzhaR1ZtY3o0S1BHeHBibVZoY2tkeVlXUnBaVzUwSUdsaVBTSm5jbUZrYVdWdWRERmZiR2x1WldGU1h6RmZNU0lnZURFOUlqQWlJSGt4UFNJd0lpQjRNajBpTVRreUlpQjVNajBpTVRreUlpQm5jbUZrYVdWdWRGVnVhWFJ6UFNKMWMyVnlVM0JoWTJWUGJsVnpaU0krQ2p4emRHOXdJSE4wYjNBdFkyOXNiM0k5SWlNMk5qZEZSVUVpTHo0OENuTjBiM0FnYjJabWMyVjBQU0l4SWlCemRHOXdMV052Ykc5eVBTSWpOelkwUW1FeVFpOCtDbTlzYVc1bFlYSkhjbUZrYVdWdWRENCtDbTl6ZG1jK0NnPT0iLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .settings-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        border: 2px solid #e9ecef;
+    }
+
+    .settings-section h3 {
+        color: #495057;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.95rem;
+    }
+
+    input[type="number"], input[type="time"], select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: white;
+        transition: all 0.3s ease;
+    }
+
+    input[type="number"]:focus, input[type="time"]:focus, select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .time-entry {
+        background: #fff;
+        border: 2px solid #e9ecef;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .time-entry:hover {
+        border-color: #667eea;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .time-entry h4 {
+        color: #495057;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+    }
+
+    .time-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 15px;
+        align-items: end;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-remove {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn-remove:hover {
+        box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn-add {
+        display: block;
+        width: 100%;
+        margin: 20px 0;
+        font-size: 1rem;
+    }
+
+    .results {
+        background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 30px;
+        box-shadow: 0 10px 30px rgba(68, 160, 141, 0.3);
+    }
+
+    .results h3 {
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+    }
+
+    .result-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .result-value {
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .highlight {
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+        
+        .time-inputs {
+            grid-template-columns: 1fr;
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+    }
+
+    .status-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 8px;
+    }
+
+    .status-working {
+        background: #28a745;
+        animation: pulse 2s infinite;
+    }
+
+    .status-break {
+        background: #ffc107;
+    }
+
+    .status-done {
+        background: #6c757d;
+    }
+
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <h1>Work Hours Calculator</h1>
+
+```
+    <div class="settings-section">
+        <h3>📋 Daily Settings</h3>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="requiredHours">Required Hours per Day:</label>
+                <input type="number" id="requiredHours" value="8" min="1" max="24" step="0.5">
+            </div>
+            <div class="form-group">
+                <label for="breakDuration">Total Break Duration (minutes):</label>
+                <input type="number" id="breakDuration" value="60" min="0" max="480" step="15">
+            </div>
+        </div>
+    </div>
+
+    <div id="timeEntries">
+        <div class="time-entry" data-index="0">
+            <h4>📅 Work Session 1</h4>
+            <div class="time-inputs">
+                <div class="form-group">
+                    <label>Clock In:</label>
+                    <input type="time" class="clock-in" value="09:00">
+                </div>
+                <div class="form-group">
+                    <label>Clock Out:</label>
+                    <input type="time" class="clock-out">
+                </div>
+                <button class="btn btn-remove" onclick="removeTimeEntry(0)">Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn btn-add" onclick="addTimeEntry()">➕ Add Another Session</button>
+    
+    <div class="results" id="results">
+        <h3>📊 Today's Summary</h3>
+        <div class="result-item">
+            <span>Hours Worked So Far:</span>
+            <span class="result-value" id="hoursWorked">0.00 hours</span>
+        </div>
+        <div class="result-item">
+            <span>Remaining Hours Needed:</span>
+            <span class="result-value" id="remainingHours">8.00 hours</span>
+        </div>
+        <div class="result-item highlight">
+            <span><span class="status-indicator status-working"></span>You can finish at:</span>
+            <span class="result-value" id="finishTime">Not calculated</span>
+        </div>
+        <div class="result-item">
+            <span>Current Status:</span>
+            <span class="result-value" id="currentStatus">Ready to start</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    let entryCounter = 1;
+
+    function addTimeEntry() {
+        const container = document.getElementById('timeEntries');
+        const newEntry = document.createElement('div');
+        newEntry.className = 'time-entry';
+        newEntry.setAttribute('data-index', entryCounter);
+        
+        newEntry.innerHTML = `
+            <h4>📅 Work Session ${entryCounter + 1}</h4>
+            <div class="time-inputs">
+                <div class="form-group">
+                    <label>Clock In:</label>
+                    <input type="time" class="clock-in">
+                </div>
+                <div class="form-group">
+                    <label>Clock Out:</label>
+                    <input type="time" class="clock-out">
+                </div>
+                <button class="btn btn-remove" onclick="removeTimeEntry(${entryCounter})">Remove</button>
+            </div>
+        `;
+        
+        container.appendChild(newEntry);
+        entryCounter++;
+        
+        // Add event listeners to new inputs
+        addEventListeners(newEntry);
+        calculateHours();
+    }
+
+    function removeTimeEntry(index) {
+        const entry = document.querySelector(`[data-index="${index}"]`);
+        if (entry && document.querySelectorAll('.time-entry').length > 1) {
+            entry.remove();
+            calculateHours();
+            saveData();
+        }
+    }
+
+    function timeToMinutes(timeStr) {
+        if (!timeStr) return 0;
+        const [hours, minutes] = timeStr.split(':').map(Number);
+        return hours * 60 + minutes;
+    }
+
+    function minutesToTime(minutes) {
+        const hours = Math.floor(minutes / 60);
+        const mins = minutes % 60;
+        return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
+    }
+
+    function minutesToHours(minutes) {
+        return (minutes / 60).toFixed(2);
+    }
+
+    function getCurrentStatus() {
+        const now = new Date();
+        const currentTime = now.getHours() * 60 + now.getMinutes();
+        
+        const entries = document.querySelectorAll('.time-entry');
+        for (let entry of entries) {
+            const clockIn = entry.querySelector('.clock-in').value;
+            const clockOut = entry.querySelector('.clock-out').value;
+            
+            if (clockIn && !clockOut) {
+                const clockInTime = timeToMinutes(clockIn);
+                if (currentTime >= clockInTime) {
+                    return 'Currently working';
+                }
+            }
+            
+            if (clockIn && clockOut) {
+                const clockInTime = timeToMinutes(clockIn);
+                const clockOutTime = timeToMinutes(clockOut);
+                
+                if (currentTime >= clockInTime && currentTime <= clockOutTime) {
+                    return 'Currently working';
+                }
+            }
+        }
+        
+        return 'Not currently working';
+    }
+
+    function calculateHours() {
+        const requiredHours = parseFloat(document.getElementById('requiredHours').value) || 8;
+        const breakDuration = parseInt(document.getElementById('breakDuration').value) || 0;
+        const requiredMinutes = requiredHours * 60;
+        
+        let totalWorkedMinutes = 0;
+        let lastClockOut = 0;
+        let isCurrentlyWorking = false;
+        let currentSessionStart = 0;
+        
+        const entries = document.querySelectorAll('.time-entry');
+        
+        entries.forEach(entry => {
+            const clockIn = entry.querySelector('.clock-in').value;
+            const clockOut = entry.querySelector('.clock-out').value;
+            
+            if (clockIn) {
+                const clockInMinutes = timeToMinutes(clockIn);
+                
+                if (clockOut) {
+                    const clockOutMinutes = timeToMinutes(clockOut);
+                    if (clockOutMinutes > clockInMinutes) {
+                        totalWorkedMinutes += clockOutMinutes - clockInMinutes;
+                        lastClockOut = Math.max(lastClockOut, clockOutMinutes);
+                    }
+                } else {
+                    // Currently working session
+                    isCurrentlyWorking = true;
+                    currentSessionStart = clockInMinutes;
+                    
+                    // Add current session time if it's a current session
+                    const now = new Date();
+                    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+                    if (currentMinutes >= clockInMinutes) {
+                        totalWorkedMinutes += currentMinutes - clockInMinutes;
+                    }
+                }
+            }
+        });
+        
+        const remainingMinutes = Math.max(0, requiredMinutes - totalWorkedMinutes);
+        const remainingHours = remainingMinutes / 60;
+        
+        // Calculate finish time
+        let finishTime = "Not calculated";
+        let statusText = "Ready to start";
+        let statusClass = "status-done";
+        
+        if (isCurrentlyWorking) {
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const finishMinutes = currentMinutes + remainingMinutes + breakDuration;
+            finishTime = minutesToTime(finishMinutes % 1440); // Handle next day
+            statusText = "Currently working";
+            statusClass = "status-working";
+            
+            if (finishMinutes >= 1440) {
+                finishTime += " (next day)";
+            }
+        } else if (remainingMinutes > 0) {
+            // Calculate when to finish if starting now
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const finishMinutes = currentMinutes + remainingMinutes + breakDuration;
+            finishTime = `${minutesToTime(finishMinutes % 1440)} (if starting now)`;
+            statusText = "On break / Not started";
+            statusClass = "status-break";
+            
+            if (finishMinutes >= 1440) {
+                finishTime += " (next day)";
+            }
+        } else {
+            finishTime = "Work completed! 🎉";
+            statusText = "Work completed";
+            statusClass = "status-done";
+        }
+        
+        // Update display
+        document.getElementById('hoursWorked').textContent = `${minutesToHours(totalWorkedMinutes)} hours`;
+        document.getElementById('remainingHours').textContent = `${remainingHours.toFixed(2)} hours`;
+        document.getElementById('finishTime').textContent = finishTime;
+        document.getElementById('currentStatus').textContent = statusText;
+        
+        // Update status indicator
+        const indicator = document.querySelector('.status-indicator');
+        indicator.className = `status-indicator ${statusClass}`;
+    }
+
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('data:text/javascript;base64,Ly8gU2ltcGxlIFNlcnZpY2UgV29ya2VyIGZvciBvZmZsaW5lIGZ1bmN0aW9uYWxpdHkKY29uc3QgQ0FDSEVfTkFNRSA9ICd3b3JrLWhvdXJzLWNhbGMtdjEnOwpjb25zdCB1cmxzVG9DYWNoZSA9IFsnLyddOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZXZlbnQgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFX05BTUUpCiAgICAgIC50aGVuKGNhY2hlID0+IGNhY2hlLmFkZEFsbCh1cmxzVG9DYWNoZSkpCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZXZlbnQgPT4gewogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpCiAgICAgIC50aGVuKHJlc3BvbnNlID0+IHsKICAgICAgICByZXR1cm4gcmVzcG9uc2UgfHwgZmV0Y2goZXZlbnQucmVxdWVzdCk7CiAgICAgIH0pCiAgKTsKfSk7')
+            .then(() => console.log('SW registered'))
+            .catch(() => console.log('SW registration failed'));
+        });
+    }
+
+    // Initialize event listeners and calculate on load
+    document.addEventListener('DOMContentLoaded', function() {
+        addEventListeners();
+        calculateHours();
+        
+        // Auto-update every minute
+        setInterval(calculateHours, 60000);
+        
+        // Load saved data
+        loadSavedData();
+    });
+
+    // Save data to localStorage
+    function saveData() {
+        const data = {
+            requiredHours: document.getElementById('requiredHours').value,
+            breakDuration: document.getElementById('breakDuration').value,
+            timeEntries: []
+        };
+        
+        document.querySelectorAll('.time-entry').forEach(entry => {
+            const clockIn = entry.querySelector('.clock-in').value;
+            const clockOut = entry.querySelector('.clock-out').value;
+            data.timeEntries.push({ clockIn, clockOut });
+        });
+        
+        localStorage.setItem('workHoursData', JSON.stringify(data));
+    }
+
+    // Load saved data from localStorage
+    function loadSavedData() {
+        const savedData = localStorage.getItem('workHoursData');
+        if (savedData) {
+            try {
+                const data = JSON.parse(savedData);
+                document.getElementById('requiredHours').value = data.requiredHours || 8;
+                document.getElementById('breakDuration').value = data.breakDuration || 60;
+                
+                // Clear existing entries except first one
+                const container = document.getElementById('timeEntries');
+                const firstEntry = container.querySelector('.time-entry');
+                container.innerHTML = '';
+                
+                // Add entries from saved data
+                data.timeEntries.forEach((entry, index) => {
+                    if (index === 0) {
+                        // Use first entry
+                        firstEntry.querySelector('.clock-in').value = entry.clockIn || '';
+                        firstEntry.querySelector('.clock-out').value = entry.clockOut || '';
+                        container.appendChild(firstEntry);
+                    } else {
+                        // Add new entries
+                        addTimeEntry();
+                        const lastEntry = container.lastElementChild;
+                        lastEntry.querySelector('.clock-in').value = entry.clockIn || '';
+                        lastEntry.querySelector('.clock-out').value = entry.clockOut || '';
+                    }
+                });
+                
+                addEventListeners();
+                calculateHours();
+            } catch (e) {
+                console.log('Error loading saved data:', e);
+            }
+        }
+    }
+
+    // Auto-save data when inputs change
+    function addEventListeners(container = document) {
+        const timeInputs = container.querySelectorAll('input[type="time"], input[type="number"]');
+        timeInputs.forEach(input => {
+            input.addEventListener('change', () => {
+                calculateHours();
+                saveData();
+            });
+            input.addEventListener('input', () => {
+                calculateHours();
+                saveData();
+            });
+        });
+    }
+</script>
+```
+
+</body>
+</html>
